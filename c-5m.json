@@ -1,0 +1,1149 @@
+{
+ "mass": 210000,
+ "tensorFactor": 0.005,
+ "dragFactor": 20,
+
+ "gearTravelTime": 9,
+ "flapsTravelTime": 3,
+ "flapsSteps": 2,
+ "airbrakesTravelTime": 0.5,
+ "reverse": true,
+
+ "zeroThrustAltitude": 50000,
+ "minRPM": 1001,
+ "maxRPM": 10100,
+ "driveRatio": 0.25,
+ "engineInertia": 1,
+ "startupTime": 17,
+
+ "startAltitude": 4.5,
+"startTilt": 0,
+ "minimumSpeed": 200,
+
+ "autopilot": {
+ "pitchAnglePID": [0.002, 0.001, 0.01],
+ "elevatorPitchPID": [0.05, 0.0001, 0.0000001],
+ "bankAnglePID": [0.15, 0.001, 0.01],
+ "aileronsRollPID": [0.5, 0.001, 0.01],
+ "targetBankAngleRatio": 1
+ },
+
+ "motionSensitivity": 2,
+
+ "instruments": {
+ "hsi": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "compass": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "airspeedJet": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "attitudeJet": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "altitude":{"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "varioJet": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+ "rpmJet": {"animations": [{"value": "view", "type": "show", "notEq": "cockpit"}]},
+
+"optionx": "true", 
+"spoilers": "",
+ "brakes": "",
+ "gear": "",
+ "flaps": ""
+ },
+
+ "parts": [
+
+ {
+ "name": "root",
+ "type": "root",
+ "position": [0, 0, 0],
+ "model": "geofs c-5b.glb"
+ },
+
+{
+ "name": "body",
+ "type": "airfoil",
+"position": [0, 0, 0],
+ "liftFactor": 400,
+ "dragFactor": 20,
+ "forceDirection": "X",
+ "points": {
+ "forceSourcePoint": [0, 0, 0]
+ },
+ "collisionPoints": [
+ [0, 25.5, 6],
+ [0, -35, 19.7],
+ [-41, -15, 3],
+ [41, -15, 3],
+ [-15.3, -39, 5],
+ [15.3, -39, 5],
+ [0, 34, 0],
+ [0, 27, -1.8],
+ [0, -17, -1.4]
+ ]
+ },
+
+ {
+ "name": "enginePods",
+ "type": "frame",
+ "collisionPoints": [
+ [-26, 3, -2.2],
+ [-14.8, 11, -3.2],
+ [14.8, 11, -3.2],
+ [26, 3, -2.2]
+ ]
+ },
+
+ {
+ "name": "verticalStab",
+ "parent": "body",
+ "type": "airfoil",
+ "position": null,
+ "area": 92,
+ "forceDirection": "X",
+ "points": {
+ "forceSourcePoint": [0, -30, 12]
+ }
+ },
+
+
+ {
+ "name": "wingLeft",
+ "node": "wingLeft1",
+ "type": "airfoil",
+ "area": 288,
+ "position": null,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [5, 4, 3]
+ },
+ "stalls": true
+ },
+
+ {
+ "name": "wingLeft2",
+ "node": "wingLeft2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.parts['wingLeft'].lift;}", "ratio": -10, "offset": 0, "fmax": 5, "fmin": -5}
+ ]
+ },
+
+ {
+ "name": "wingLeft3",
+ "node": "wingLeft3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.parts['wingLeft'].lift;}", "ratio": -10, "offset": 0, "fmax": 5, "fmin": -5}
+ ]
+ },
+
+ {
+ "name": "wingRight",
+ "node": "wingRight1",
+ "type": "airfoil",
+ "area": 288,
+ "position": null,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [-5, 4, 3]
+ },
+ "stalls": true
+ },
+
+ {
+ "name": "wingRight2",
+ "node": "wingRight2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.parts['wingRight'].lift;}", "ratio": -10, "offset": 0, "fmax": 5, "fmin": -5}
+ ]
+ },
+
+ {
+ "name": "wingRight3",
+ "node": "wingRight3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.parts['wingRight'].lift;}", "ratio": -10, "offset": 0, "fmax": 5, "fmin": -5}
+ ]
+ },
+
+ {
+ "name": "aileronleft",
+ "type": "airfoil",
+ "node": "aileronLeft",
+ "position": [-27.1, -12.5, 2.5],
+ "area": 14.5,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [-5, 0, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "roll", "ratio": -30}
+ ]
+ },
+
+ {
+ "name": "aileronRight",
+ "type": "airfoil",
+ "node": "aileronRight",
+ "position": [27.1, -12.5, 2.5],
+ "area": 14.5,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [5, 0, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "roll", "ratio": 30}
+ ]
+ },
+
+ {
+ "name": "flapsLeft3",
+ "type": "airfoil",
+ "node": "flapsLeft3",
+ "position": [-11.7, -0.7, 0.6],
+ "liftFactor": -350,
+ "dragFactor": 20,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [0, 3, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1}
+ ]
+ },
+
+ {
+ "name": "flapsLeft2",
+ "node": "flapsLeft2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1},
+ {"type": "rotate", "axis": "Y", "function": "{return geofs.aircraft.instance.parts['wingLeft'].lift;}", "ratio": -1, "offset": 0, "fmax": 1, "fmin": -2.5}
+ ]
+ },
+
+ {
+ "name": "flapsLeft1",
+ "node": "flapsLeft1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1}
+ ]
+ },
+
+ {
+ "name": "flapsRight3",
+ "type": "airfoil",
+ "node": "flapsRight3",
+ "position": [11.7, -0.7, 0.6],
+ "liftFactor": -350,
+ "dragFactor": 20,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [0, 3, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1}
+ ]
+ },
+
+ {
+ "name": "flapsRight2",
+ "node": "flapsRight2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1},
+ {"type": "rotate", "axis": "Y", "function": "{return geofs.aircraft.instance.parts['wingRight'].lift;}", "ratio": 1, "offset": 0, "fmax": 2.5, "fmin": -1}
+ ]
+ },
+
+ {
+ "name": "flapsRight1",
+ "node": "flapsRight1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": 13},
+ {"type": "translate", "axis": "Y", "value": "flapsPosition", "ratio": -0.1}
+ ]
+ },
+
+ {
+ "name": "spoilerRight1",
+ "type": "airfoil",
+ "node": "spoilerRight1",
+ "liftFactor": 0,
+ "dragFactor": 15,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [0, 0, 0]
+ },
+ "position": [12.1, -1, 0.7],
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+ {
+ "name": "spoilerRight2",
+ "node": "spoilerRight2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+ {
+ "name": "spoilerRight3",
+ "node": "spoilerRight3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+ {
+ "name": "spoilerLeft1",
+ "type": "airfoil",
+ "node": "spoilerLeft1",
+ "liftFactor": 0,
+ "dragFactor": 15,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [0, 0, 0]
+ },
+ "position": [12.1, -1, 0.7],
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+ {
+ "name": "spoilerleft2",
+ "node": "spoilerLeft2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+ {
+ "name": "spoilerLeft3",
+ "node": "spoilerLeft3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": -90}
+ ]
+ },
+
+ {
+ "name": "horizontalStabLeft",
+ "type": "airfoil",
+ "node": "horizontalStabLeft",
+ "area": 64,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [-6, -8, 1]
+ },
+ "rotation": [-2, 0, 0],
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "trim", "ratio": 25}
+ ]
+ },
+
+ {
+ "name": "horizontalStabRight",
+ "type": "airfoil",
+ "node": "horizontalStabRight",
+ "area": 64,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [6, -8, 1]
+ },
+ "rotation": [-2, 0, 0],
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "trim", "ratio": 25}
+ ]
+ },
+
+ {
+ "name": "elevatorleft",
+ "type": "airfoil",
+ "node": "elevatorLeft",
+ "position": [-1.2, -34, 4],
+ "liftFactor": 60,
+ "dragFactor": 0,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [-7, -1, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "rawPitch", "ratio": 25}
+ ]
+ },
+
+ {
+ "name": "elevatorRight",
+ "type": "airfoil",
+ "node": "elevatorRight",
+ "position": [1.2, -34, 4],
+ "liftFactor": 60,
+ "dragFactor": 0,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [7, -1, 0]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "rawPitch", "ratio": 25}
+ ]
+ },
+
+ {
+ "name": "rudder",
+ "type": "airfoil",
+ "node": "rudder",
+ "position": [0.06, -32, 8],
+ "liftFactor": 40,
+ "dragFactor": 0,
+ "forceDirection": "X",
+ "points": {
+ "forceSourcePoint": [0, -1.5, 4]
+ },
+ "animations": [
+ {"type": "rotate", "axis": "Z", "value": "yaw", "ratio": -30}
+ ]
+ },
+
+ {
+ "name": "frontGear",
+ "node": "frontGear",
+ "position": [0,29,-1.68],
+ "animations": [
+ {"type": "rotate", "frame": "parent", "axis": "Z", "value": "gearPosition", "valueRamp": [0, 0, 0, 0, 0, 0, -130]},
+ {"type": "hide", "value": "gearPosition", "threshold": 0.99}
+ ]
+ },
+
+ {
+ "name": "frontGearPiston",
+ "type": "wheel",
+ "contactType": "frontwheel",
+ "node": "frontGearPiston",
+ "parent": "frontGear",
+ "position": [0, 0, 0],
+ "collisionPoints": [
+ [0, -0.3, -3.25]
+ ],
+ "animations": [
+ {"type": "rotate", "axis": "Z", "value": ["yaw", "steering"], "ratio": 30}
+ ],
+ "suspension": {
+ "stiffness": 1.5,
+ "damping": 1
+ }
+ },
+
+ {
+ "name": "frontGearSpring1",
+ "type": "none",
+ "parent": "frontGearPiston",
+ "node": "frontGearSpring1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "frontGearPistonSuspension", "ratio": 100}
+ ]
+ },
+
+ {
+ "name": "frontGearSpring2",
+ "type": "none",
+ "parent": "frontGearPiston",
+ "node": "frontGearSpring2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "frontGearPistonSuspension", "ratio": -50}
+ ]
+ },
+
+ {
+ "name": "frontWheels",
+ "node": "frontWheels",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "frontGearPistonRotation", "ratio": 2}
+ ]
+ },
+
+ {
+ "name": "frontGearFrontDoorLeft",
+ "node": "FGear3",
+ "animations": [
+ {"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, 0, -80, -80, -80, -80, 0]}
+ ]
+ },
+ {
+ "name": "frontGearFrontDoorRight",
+ "node": "FGear4",
+ "animations": [
+ {"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, 0, 80, 80, 80, 80, 0]}
+ ]
+ },
+ {
+ "name": "frontGearRearDoorleft",
+ "node": "FGear1",
+ "animations": [
+ {"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, 0, -30, -30, -30, -30, 50]}
+ ]
+ },
+
+ {
+ "name": "frontGearRearDoorRight",
+ "node": "FGear2",
+ "animations": [
+ {"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 30, 30, 30, 30, -50]}
+ ]
+ },
+ {
+ "name": "outsideGearLeft",
+ "node": "outsideGearLeft",
+ "animations": [
+{"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, 90, 90]},
+{"type": "rotate", "axis": "Z", "value": "gearPosition", "valueRamp": [0, 0, 0, 0, -130]},
+ {"type": "hide", "value": "gearPosition", "threshold": 0.99}
+ ]
+ },
+ {
+ "name": "outsideGearLeftPiston",
+ "node": "outsideGearLeftPiston",
+ "type": "wheel",
+ "contactType": "lightwheel",
+ "position": [-6,0.2,-0.5],
+ "collisionPoints": [
+ [0, 0, -4.3]
+ ],
+ "suspension": {
+ "stiffness": 5,
+ "damping": 2
+ }
+ },
+ {
+ "name": "outsideGearLeftBogie",
+ "node": "outsideGearLeftBogie",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.groundContact ? geofs.animation.values['atilt'] : -10}", "offset": -10, "ratio": -1, "fmax": 10, "fmin": -20}
+ ]
+ },
+ {
+ "name": "outsideGearLeftWheelsFront",
+ "node": "outsideGearLeftWheelsFront",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "outsideGearLeftPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "outsideGearLeftWheelsBack",
+ "node": "outsideGearLeftWheelsBack",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "outsideGearLeftPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearLeft",
+ "node": "insideGearLeft",
+ "animations": [
+ {"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, 90, 90]},
+ {"type": "rotate", "axis": "Z", "value": "gearPosition", "valueRamp": [0, 0, 0, -130]},
+ {"type": "hide", "value": "gearPosition", "threshold": 0.99}
+ ]
+ },
+ {
+ "name": "insideGearLeftPiston",
+ "node": "insideGearLeftPiston",
+ "type": "wheel",
+ "contactType": "lightwheel",
+ "position": [-2.7,-3.3,-2.2],
+ "collisionPoints": [
+ [0, 0, -2.7]
+ ],
+ "suspension": {
+ "stiffness": 5,
+ "damping": 2
+ }
+ },
+ {
+ "name": "insideGearLeftBogie",
+ "node": "insideGearLeftBogie",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.groundContact ? geofs.animation.values['atilt'] : -10}", "offset": -10, "ratio": -1, "fmax": 10, "fmin": -20},
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 0, -80, -80]}
+ ]
+ },
+ {
+ "name": "insideGearLeftWheels3",
+ "node": "insideGearLeftWheels3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearLeftPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearLeftWheels2",
+ "node": "insideGearLeftWheels2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearLeftPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearLeftWheels1",
+ "node": "insideGearLeftWheels1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearLeftPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "outsideGearRight",
+ "node": "outsideGearRight",
+ "animations": [
+{"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, -90, -90]},  
+{"type": "rotate", "axis": "Z", "value": "gearPosition", "valueRamp": [0, 0, 0, 0, -130]},
+ {"type": "hide", "value": "gearPosition", "threshold": 0.99}
+ ]
+ },
+ {
+ "name": "outsideGearRightPiston",
+ "node": "outsideGearRightPiston",
+ "type": "wheel",
+ "contactType": "lightwheel",
+ "position": [6,0.2,-0.5],
+ "collisionPoints": [
+ [0, 0, -4.3]
+ ],
+ "suspension": {
+ "stiffness": 5,
+ "damping": 2
+ }
+ },
+ {
+ "name": "outsideGearRightBogie",
+ "node": "outsideGearRightBogie",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.groundContact ? geofs.animation.values['atilt'] : -10}", "offset": -10, "ratio": -1, "fmax": 10, "fmin": -20}
+ ]
+ },
+ {
+ "name": "outsideGearRightWheelsFront",
+ "node": "outsideGearRightWheelsFront",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "outsideGearRightPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "outsideGearRightWheelsBack",
+ "node": "outsideGearRightWheelsBack",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "outsideGearRightPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearRight",
+ "node": "insideGearRight",
+ "animations": [
+{"type": "rotate", "axis": "Y", "value": "gearPosition", "valueRamp": [0, 0, -90, -90]}, 
+{"type": "rotate", "axis": "Z", "value": "gearPosition", "valueRamp": [0, 0, 0, -130]},
+ {"type": "hide", "value": "gearPosition", "threshold": 0.99}
+ ]
+ },
+ {
+ "name": "insideGearRightPiston",
+ "node": "insideGearRightPiston",
+ "type": "wheel",
+ "contactType": "lightwheel",
+ "position": [2.7,-3.3,-2.2],
+ "collisionPoints": [
+ [0, 0, -2.7]
+ ],
+ "suspension": {
+ "stiffness": 5,
+ "damping": 2
+ }
+ },
+ {
+ "name": "insideGearRightBogie",
+ "node": "insideGearRightBogie",
+ "animations": [
+ {"type": "rotate", "axis": "X", "function": "{return geofs.aircraft.instance.groundContact ? geofs.animation.values['atilt'] : -10}", "offset": -10, "ratio": -1, "fmax": 10, "fmin": -20},
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 0, -80, -80]}
+ ]
+ },
+ {
+ "name": "insideGearRightWheels3",
+ "node": "insideGearRightWheels3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearRightPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearRightWheels2",
+ "node": "insideGearRightWheels2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearRightPistonRotation", "ratio": 2}
+ ]
+ },
+ {
+ "name": "insideGearRightWheels1",
+ "node": "insideGearRightWheels1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "insideGearRightPistonRotation", "ratio": 2}
+ ]
+ },
+
+ {
+ "name": "outsideGearLeftDoorBig",
+ "node": "outsideGearLeftDoorBig",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 0]}
+ ]
+ },
+
+ {
+ "name": "outsideGearLeftDoorSmall",
+ "node": "outsideGearLeftDoorSmall",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 0, 0, -86, -86]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor1",
+ "node": "insideGearLeftDoor1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, -90, -90, -90, -90, -90, -90, -90, -90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor2",
+ "node": "insideGearLeftDoor2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 60, 60, 60, 60, -90, -90]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor3",
+ "node": "insideGearLeftDoor3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor4",
+ "node": "insideGearLeftDoor4",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, -170, -170, -170, -170, 0]}
+ ]
+ },
+ {
+ "name": "outsideGearLeftDoorBig",
+ "node": "outsideGearLeftDoorBig",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 90, 90, 90, 90, 0]}
+ ]
+ },
+
+ {
+ "name": "outsideGearLeftDoorSmall",
+ "node": "outsideGearLeftDoorSmall",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 0, 0, -86, -86]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor1",
+ "node": "insideGearLeftDoor1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, -90, -90, -90, -90, -90, -90, -90, -90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor2",
+ "node": "insideGearLeftDoor2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [90, 170, 170, 170, 170, 170, 170, 170, 0, 0]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor3",
+ "node": "insideGearLeftDoor3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 90, 90, 90, 90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearLeftDoor4",
+ "node": "insideGearLeftDoor4",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, -170, -170, -170, -170, -170, -170, -170, -170, 0]}
+ ]
+ },
+
+
+ {
+ "name": "outsideGearRightDoorBig",
+ "node": "outsideGearRightDoorBig",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 90, 90, 90, 90, 0]}
+ ]
+ },
+
+ {
+ "name": "outsideGearRightDoorSmall",
+ "node": "outsideGearRightDoorSmall",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 0, 0, -86, -86]}
+ ]
+ },
+ {
+ "name": "insideGearRightDoor1",
+ "node": "insideGearRightDoor1",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, -90, -90, -90, -90, -90, -90, -90, -90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearRightDoor2",
+ "node": "insideGearRightDoor2",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [90, 170, 170, 170, 170, 170, 170, 170, 0, 0]}
+ ]
+ },
+ {
+ "name": "insideGearRightDoor3",
+ "node": "insideGearRightDoor3",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 90, 90, 90, 90, 90, 90, 90, 90, 0]}
+ ]
+ },
+ {
+ "name": "insideGearRightDoor4",
+ "node": "insideGearRightDoor4",
+ "animations": [
+ {"type": "rotate", "axis": "X", "value": "gearPosition", "valueRamp": [0, 170, 170, 170, 170, 170, 170, 170, 170, 0]}
+ ]
+ },
+
+ {
+ "name": "geardrag",
+ "type": "airfoil",
+ "position": [0, 0, 0],
+ "liftFactor": 0,
+ "dragFactor": 40,
+ "forceDirection": "Z",
+ "points": {
+ "forceSourcePoint": [0, 1, 0]
+    		},
+        "animations": [
+        	{"type": "rotate", "frame": "parent", "axis": "X", "value": "gearPosition", "ratio": -90}
+        ],
+        "rotation": [90, 0, 0]
+    },
+
+  	{
+  		"name": "engine1",
+  		"type": "engine",
+        "thrust": 191274,
+        "forceDirection": "Y",
+        "contrail": true,
+        "points": {
+          "forceSourcePoint": [-26, -2, -0.2],
+          "contrailAnchor": [-26, -30, -0.2]
+        }
+    },
+
+    {
+        "name": "fan1",
+        "node": "fan1",
+        "position": [-26, 4, -0.2],
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1}
+        ]
+    },
+
+
+	{
+		"name": "engine2",
+		"type": "engine",
+        "thrust": 191274,
+		"reverseThrust": 191228,
+        "forceDirection": "Y",
+        "contrail": true,
+		"points": {
+	        "forceSourcePoint": [-14.8, 6.5, -2],
+            "contrailAnchor": [-14.8, -30, -2]
+		}
+    },
+
+    {
+        "name": "fan2",
+        "node": "fan2",
+        "position": [-14.8, 12.5, -2],
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1}
+        ]
+    },
+
+    {
+        "name": "reverseLeft",
+        "type": "frame",
+        "node": "reverseLeft",
+        "animations": [
+        	{"type": "translate",  "axis": [0, 1, 0], "value": "thrust", "min": -1, "max": 1, "ratio": 0.5}
+        ]
+    },
+
+	{
+		"name": "engine3",
+		"type": "engine",
+        "thrust": 191274,
+		"reverseThrust": 191228,
+        "forceDirection": "Y",
+      "contrail": true,
+		"points": {
+	        "forceSourcePoint": [15, 6.5, -2],
+            "contrailAnchor": [15, -30, -2]
+		}
+    },
+
+    {
+        "name": "fan3",
+        "node": "fan3",
+        "position": [15, 12.5, -2],
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1}
+        ]
+    },
+
+    {
+        "name": "reverseRight",
+        "type": "frame",
+        "node": "reverseRight",
+        "animations": [
+        	{"type": "translate",  "axis": [0, 1, 0], "value": "thrust", "min": -1, "max": 1, "ratio": 0.5}
+        ]
+    },
+
+	{
+		"name": "engine4",
+		"type": "engine",
+        "thrust": 191274,
+        "forceDirection": "Y",
+        "contrail": true,
+		"points": {
+	        "forceSourcePoint": [26.2, -2, -0.2],
+            "contrailAnchor": [26.2, -30, -0.2]
+		}
+    },
+
+    {
+        "name": "fan4",
+        "node": "fan4",
+        "position": [26.2, 4, -0.2],
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1}
+        ]
+    },
+
+    {
+    	"name": "leftlight",
+    	"light": "red",
+    	"animations": [
+	        {"type": "show", "value": "night"}
+	    ],
+    	"position": [-41, -16, 4]
+    },
+
+    {
+    	"name": "rightlight",
+    	"light": "green",
+    	"animations": [
+	        {"type": "show", "value": "night"}
+	    ],
+    	"position": [41, -16, 4]
+    },
+
+    {
+    	"name": "strobe",
+    	"light": "white",
+    	"animations": [
+	        {"type": "show", "value": "strobe"}
+	    ],
+    	"position": [0, -36.9, 3.5]
+    },
+
+    {
+    	"name": "strobeTop",
+    	"light": "red",
+    	"animations": [
+	        {"type": "show", "value": "strobe2"}
+	    ],
+    	"position": [0, 14, 6.6]
+    },
+
+      {
+        "name": "strobeBelly",
+        "light": "red",
+        "animations": [
+          {"type": "show", "value": "strobe2"}
+        ],
+        "position": [0, 0, -2.4]
+      },
+       {
+        "name": "DoorL2",
+        "type": "none",
+        "node": "DoorL2",
+        "animations": [
+            {"type": "rotate", "axis": "X", "value": "trim", "ratio": 180, "min": 0, "max": 75}
+        ]
+        }
+    ],
+
+    "contactProperties": {
+        "wheel": {
+        	"frictionCoef": 15,
+        	"dynamicFriction": 0.05,
+        	"rollingFriction": 0.00001,
+        	"lockSpeed": 0.008,
+
+        	"damping": 1
+        },
+        "frontwheel": {
+            "frictionCoef": 15,
+            "dynamicFriction": 0.01,
+            "rollingFriction": 0.00001,
+            "lockSpeed": 0.008,
+
+            "damping": 1
+        },
+        "lightwheel": {
+          "frictionCoef": 5,
+          "dynamicFriction": 0.01,
+          "rollingFriction": 0.00001,
+          "lockSpeed": 0.008,
+
+          "damping": 1
+        },
+        "frame": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+
+            "damping": 1
+        },
+	    "airfoil": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+
+            "damping": 1
+        }
+    },
+
+    "soundSet": "player",
+
+    "sounds": [
+    	{
+    		"id": "rpm1",
+    		"file": "sounds/dc10/rpm2.ogg",
+    		"cut": [0, 0],
+    		"effects": {
+    			"volume": {"value": "rpm", "ramp": [500, 1000, 5000, 5000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 8000, 5000, 20000], "ratio": 1, "offset": 1},
+                "filter": {"value": "insideView", "valueRamp": [24000, 1000]}
+    		}
+    	},
+    	{
+    		"id": "rpm2",
+    		"file": "sounds/a380/rpm2.ogg",
+    		"effects": {
+    			"volume": {"value": "rpm", "ramp": [4000, 5000, 6000, 7000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 200, 300, 400], "ratio": 1, "offset": 1},
+                "filter": {"value": "insideView", "valueRamp": [24000, 300]}
+			}
+    	},
+    	{
+    		"id": "rpm3",
+    		"file": "sounds/a380/rpm2.ogg",
+    		"effects": {
+    			"volume": {"value": "rpm", "ramp": [4000, 6000, 10000, 11000]},
+    			"pitch": {"value": "rpm", "ramp": [8000, 20000, 20000, 20000], "ratio": 1, "offset": 1},
+                "filter": {"value": "insideView", "valueRamp": [24000, 1000]}
+			}
+    	},
+    	{
+    		"id": "rpm4",
+    		"file": "sounds/a380/rpm2.ogg",
+    		"effects": {
+    			"volume": {"value": "rpm", "ramp": [6000, 8000, 10000, 11000]},
+    			"pitch": {"value": "rpm", "ramp": [8000, 20000, 20000, 20000], "ratio": 1, "offset": 1},
+                "filter": {"value": "insideView", "valueRamp": [24000, 300]}
+    		}
+    	},
+
+    	{
+    		"id": "rolling",
+    		"file": "sounds/tyres/rolling1.ogg?k=1",
+    		"fadeDuration": 500,
+    		"effects": {
+    			"volume": {"value": "rollingSpeed", "ramp": [0, 50, 1000, 1000]}
+    		}
+    	},
+
+    	{
+    		"id": "touch1",
+    		"file": "sounds/tyres/touch1.ogg",
+    		"effects": {
+    			"start": {"value": "maxAngularVRatio", "gt": 300}
+			}
+    	},
+
+    	{
+    		"id": "startup",
+    		"file": "sounds/su35/startup.ogg",
+            "effects": {
+                "filter": {"value": "insideView", "valueRamp": [24000, 300]}
+            }
+    	},
+    	{
+    		"id": "shutdown",
+    		"file": "sounds/fa18/shutdown.ogg",
+            "effects": {
+                "filter": {"value": "insideView", "valueRamp": [24000, 300]}
+            }
+    	}
+    ],
+
+    "cameras": {
+        "follow": {
+        	"distance": 110
+    	},
+        "cockpit": {
+            "offsetBounds": [-0.1, 1, 0, 0.2, -0.2, 0.1],
+        	"position": [-0.5, 30, 4.5],
+        	"orientation": [0, -10, 0]
+        },
+        "Landing Gear": {
+            "position": [0, -20, -3],
+            "orientation": [0, 0, 0]
+        },
+        "General Electric TF-39-GE-1C Foward Wing View": {
+            "position": [5, 20, 4],
+            "orientation": [130, -10, 0]
+        },
+        "General Electric TF-39-GE-1C Aft Wing View": {
+            "position": [-5, -6, 2],
+            "orientation": [-70, 0, 0]
+        },
+        "Vertical Stabilizer": {
+            "position": [0, -30, 16],
+            "orientation": [0, -20, 0]
+        },
+        "Far Away View": {
+            "offsetBounds": [-0.1, 1, 0, 0.2, -0.2, 0.1],
+            "position": [100, 100, 100],
+            "orientation": [225, -35, 0]
+        },
+        "Cabin": {
+            "offsetBounds": [-0.1, 1, 0, 0.2, -0.2, 0.1],
+            "position": [0, 0, 0],
+            "orientation": [0, 0, 0]
+        },
+        "Cabin Angle 2": {
+            "offsetBounds": [-0.1, 1, 0, 0.2, -0.2, 0.1],
+            "position": [0, 0, 0],
+            "orientation": [180, 0, 0]
+        }
+
+
+
+    },
+
+    "cockpitModel": true,
+
+    "shadowBox": [45, 44]
+}
